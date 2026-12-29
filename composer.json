@@ -1,0 +1,49 @@
+{
+  "name": "crawlora/yuyutei",
+  "description": "PHP client for Crawlora's hosted Yuyu-tei API. Access trading card games, sets, singles, buy and sell prices, and sealed products.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "yuyutei",
+    "yuyu-tei",
+    "yuyutei-api",
+    "yuyu-tei-api",
+    "yuyutei-scraper",
+    "yuyu-tei-scraper",
+    "yuyutei-data",
+    "yuyu-tei-data",
+    "yuyutei-trading-card-games",
+    "yuyutei-sets",
+    "yuyutei-singles",
+    "yuyutei-buy-sell-prices",
+    "yuyutei-sealed-products"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Yuyutei\\": "php/src/Crawlora/Yuyutei/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Yuyutei\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=yuyutei-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-yuyutei",
+    "docs": "https://github.com/Crawlora-org/crawlora-yuyutei/blob/main/php/README.md"
+  }
+}

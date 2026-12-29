@@ -1,0 +1,1342 @@
+{
+  "platform": "yuyutei",
+  "operationCount": 10,
+  "operationIds": [
+    "yuyutei-card",
+    "yuyutei-filters",
+    "yuyutei-games",
+    "yuyutei-sealed",
+    "yuyutei-sealed-genres",
+    "yuyutei-sealed-item",
+    "yuyutei-sealed-search",
+    "yuyutei-search",
+    "yuyutei-set",
+    "yuyutei-sets"
+  ],
+  "methods": {
+    "card": "yuyutei-card",
+    "filters": "yuyutei-filters",
+    "games": "yuyutei-games",
+    "sealed": "yuyutei-sealed",
+    "sealed_genres": "yuyutei-sealed-genres",
+    "sealed_item": "yuyutei-sealed-item",
+    "sealed_search": "yuyutei-sealed-search",
+    "search": "yuyutei-search",
+    "set": "yuyutei-set",
+    "sets": "yuyutei-sets"
+  },
+  "operations": {
+    "yuyutei-card": {
+      "id": "yuyutei-card",
+      "method": "GET",
+      "path": "/yuyutei/card",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ]
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "card_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sell",
+            "buy"
+          ]
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "normal",
+            "damaged"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Set code, for example m07",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Numeric card id from a search or set item, for example 10114",
+          "in": "query",
+          "name": "card_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "sell",
+          "description": "Price list",
+          "enum": [
+            "sell",
+            "buy"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string"
+        },
+        {
+          "default": "normal",
+          "description": "Card condition; damaged is sell list only",
+          "enum": [
+            "normal",
+            "damaged"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-filters": {
+      "id": "yuyutei-filters",
+      "method": "GET",
+      "path": "/yuyutei/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ]
+        },
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sell",
+            "buy"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "sell",
+          "description": "Price list",
+          "enum": [
+            "sell",
+            "buy"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-games": {
+      "id": "yuyutei-games",
+      "method": "GET",
+      "path": "/yuyutei/games",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-sealed": {
+      "id": "yuyutei-sealed",
+      "method": "GET",
+      "path": "/yuyutei/sealed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei",
+            "supply"
+          ]
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "bag",
+            "boosterbox",
+            "boosterpack",
+            "choice",
+            "deck",
+            "deckbox",
+            "deckpack",
+            "extrabox",
+            "extrapack",
+            "set",
+            "ticket",
+            "new_all",
+            "new_charasleeve",
+            "new_playmat",
+            "new_deckcase",
+            "new_cardbox",
+            "new_other",
+            "yoyaku_all",
+            "yoyaku_charasleeve",
+            "yoyaku_playmat",
+            "yoyaku_deckcase",
+            "yoyaku_cardbox",
+            "yoyaku_other",
+            "loader",
+            "brank",
+            "allsleeve",
+            "bushiall",
+            "broall",
+            "charasleeve",
+            "chara_ensky",
+            "chara_bandai",
+            "chara_takaratomy",
+            "charaother",
+            "sleeve",
+            "playmat",
+            "playmat_bushi",
+            "playmat_bro",
+            "playmat_other",
+            "deckcase_all",
+            "deckcase_bushi",
+            "deckcase_bro",
+            "deckcase_other",
+            "cardbox_all",
+            "cardbox_bushi",
+            "cardbox_bro",
+            "cardbox_other",
+            "limited_all",
+            "omk_all",
+            "select",
+            "other",
+            "new",
+            "yoyaku",
+            "charapro_all"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code, or supply",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei",
+            "supply"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Genre code from sealed-genres: bag, boosterbox, boosterpack, choice, deck, deckbox, deckpack, extrabox, extrapack, set, ticket for a game; the supply codes for supply",
+          "enum": [
+            "bag",
+            "boosterbox",
+            "boosterpack",
+            "choice",
+            "deck",
+            "deckbox",
+            "deckpack",
+            "extrabox",
+            "extrapack",
+            "set",
+            "ticket",
+            "new_all",
+            "new_charasleeve",
+            "new_playmat",
+            "new_deckcase",
+            "new_cardbox",
+            "new_other",
+            "yoyaku_all",
+            "yoyaku_charasleeve",
+            "yoyaku_playmat",
+            "yoyaku_deckcase",
+            "yoyaku_cardbox",
+            "yoyaku_other",
+            "loader",
+            "brank",
+            "allsleeve",
+            "bushiall",
+            "broall",
+            "charasleeve",
+            "chara_ensky",
+            "chara_bandai",
+            "chara_takaratomy",
+            "charaother",
+            "sleeve",
+            "playmat",
+            "playmat_bushi",
+            "playmat_bro",
+            "playmat_other",
+            "deckcase_all",
+            "deckcase_bushi",
+            "deckcase_bro",
+            "deckcase_other",
+            "cardbox_all",
+            "cardbox_bushi",
+            "cardbox_bro",
+            "cardbox_other",
+            "limited_all",
+            "omk_all",
+            "select",
+            "other",
+            "new",
+            "yoyaku",
+            "charapro_all"
+          ],
+          "in": "query",
+          "name": "genre",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Page number, 1 and up",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-sealed-genres": {
+      "id": "yuyutei-sealed-genres",
+      "method": "GET",
+      "path": "/yuyutei/sealed-genres",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei",
+            "supply"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code, or supply",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei",
+            "supply"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-sealed-item": {
+      "id": "yuyutei-sealed-item",
+      "method": "GET",
+      "path": "/yuyutei/sealed-item",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei",
+            "supply"
+          ]
+        },
+        {
+          "name": "ver",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "item_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code, or supply",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei",
+            "supply"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Product family segment from a sealed item (pack, cset, chara, ...)",
+          "in": "query",
+          "name": "ver",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Numeric product id from a sealed item, for example 11267",
+          "in": "query",
+          "name": "item_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-sealed-search": {
+      "id": "yuyutei-sealed-search",
+      "method": "GET",
+      "path": "/yuyutei/sealed-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "loader",
+            "allsleeve",
+            "charapro_all",
+            "playmat",
+            "deckcase_all",
+            "cardbox_all",
+            "omk_all",
+            "select"
+          ]
+        },
+        {
+          "name": "maker",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ブシロード",
+            "ブロッコリー",
+            "ムービック",
+            "エンスカイ",
+            "バンダイ",
+            "タカラトミー",
+            "遊々亭",
+            "その他"
+          ]
+        },
+        {
+          "name": "sale_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Keyword (Japanese text)",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "description": "Supply search genre from sealed-genres search_genres",
+          "enum": [
+            "loader",
+            "allsleeve",
+            "charapro_all",
+            "playmat",
+            "deckcase_all",
+            "cardbox_all",
+            "omk_all",
+            "select"
+          ],
+          "in": "query",
+          "name": "genre",
+          "type": "string"
+        },
+        {
+          "description": "Maker from sealed-genres makers",
+          "enum": [
+            "ブシロード",
+            "ブロッコリー",
+            "ムービック",
+            "エンスカイ",
+            "バンダイ",
+            "タカラトミー",
+            "遊々亭",
+            "その他"
+          ],
+          "in": "query",
+          "name": "maker",
+          "type": "string"
+        },
+        {
+          "description": "Only the items the site flags as special price (tokka_only)",
+          "in": "query",
+          "name": "sale_only",
+          "type": "boolean"
+        },
+        {
+          "default": 1,
+          "description": "Page number, 1 and up",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-search": {
+      "id": "yuyutei-search",
+      "method": "GET",
+      "path": "/yuyutei/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ]
+        },
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sell",
+            "buy"
+          ]
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "rarity",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "card_type",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "word_type",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "in_stock",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sale_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "normal",
+            "damaged"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "sell",
+          "description": "Price list",
+          "enum": [
+            "sell",
+            "buy"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string"
+        },
+        {
+          "description": "Japanese keyword, 1-100 characters",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Set code from sets; repeat for several sets (at most 30)",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "set",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Rarity from filters; repeat for several (at most 30)",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "rarity",
+          "type": "array"
+        },
+        {
+          "description": "Card type from filters (cannot be combined with several rarities, filter, word_type or damaged)",
+          "in": "query",
+          "name": "card_type",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Attribute filter field:value from filters, for example colors[]:赤 or atk_min:2000; repeat for several",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "filter",
+          "type": "array"
+        },
+        {
+          "description": "What q is matched against, from filters word_types (name, text, ...)",
+          "in": "query",
+          "name": "word_type",
+          "type": "string"
+        },
+        {
+          "description": "Only items in stock (sell list, normal condition)",
+          "in": "query",
+          "name": "in_stock",
+          "type": "boolean"
+        },
+        {
+          "description": "Only special-price items (sell list)",
+          "in": "query",
+          "name": "sale_only",
+          "type": "boolean"
+        },
+        {
+          "default": "normal",
+          "description": "Card condition; damaged is sell list only",
+          "enum": [
+            "normal",
+            "damaged"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string"
+        },
+        {
+          "description": "Damaged only: 1 price high to low, 2 price low to high, 3 newest arrival first, 4 oldest arrival first (inside each rarity section; the arrival time is not shown, so cards that arrived together keep the site order)",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "integer"
+        },
+        {
+          "description": "Damaged only: lowest price in yen",
+          "in": "query",
+          "maximum": 99999999,
+          "minimum": 0,
+          "name": "min_price",
+          "type": "integer"
+        },
+        {
+          "description": "Damaged only: highest price in yen",
+          "in": "query",
+          "maximum": 99999999,
+          "minimum": 0,
+          "name": "max_price",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-set": {
+      "id": "yuyutei-set",
+      "method": "GET",
+      "path": "/yuyutei/set",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ]
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sell",
+            "buy"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Set code from sets, for example m07",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "sell",
+          "description": "Price list",
+          "enum": [
+            "sell",
+            "buy"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yuyutei-sets": {
+      "id": "yuyutei-sets",
+      "method": "GET",
+      "path": "/yuyutei/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ]
+        },
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sell",
+            "buy"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game code",
+          "enum": [
+            "ws",
+            "wsr",
+            "chaos",
+            "vg",
+            "pm",
+            "re",
+            "hocg",
+            "zx",
+            "wx",
+            "lo",
+            "fe",
+            "sev",
+            "poc",
+            "ygo",
+            "yrd",
+            "dm",
+            "bs",
+            "ua",
+            "digi",
+            "opc",
+            "gcg",
+            "xs",
+            "n7",
+            "gab",
+            "ei"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "sell",
+          "description": "Price list",
+          "enum": [
+            "sell",
+            "buy"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

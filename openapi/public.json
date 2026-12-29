@@ -1,0 +1,2107 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.Card": {
+      "properties": {
+        "buy_limit": {
+          "description": "BuyLimit is the buy list's per-order limit (0 means none is set).",
+          "type": "integer"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "collector_number": {
+          "description": "CollectorNumber is the number printed on the card (114/078, 20AP-JP101).",
+          "type": "string"
+        },
+        "condition": {
+          "description": "Condition is normal or damaged.",
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_stock": {
+          "description": "InStock is the sell list's availability; it is omitted on the buy list.",
+          "type": "boolean"
+        },
+        "list": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "on_sale": {
+          "description": "OnSale is true for the site's SALE items (sell list).",
+          "type": "boolean"
+        },
+        "order_limit": {
+          "description": "OrderLimit is the sell list's per-order maximum the cart form carries\n(cart_limit); it follows the stock.",
+          "type": "integer"
+        },
+        "previous_price_jpy": {
+          "description": "PreviousPriceJPY is the struck-through earlier price of a sale item\n(sell list) or of a buy price that moved (buy list).",
+          "type": "integer"
+        },
+        "price_change": {
+          "description": "PriceChange is up when the buy price was raised (the site's PRICE UP).",
+          "type": "string"
+        },
+        "price_jpy": {
+          "type": "integer"
+        },
+        "rarity": {
+          "description": "Rarity is the heading of the rarity section the card was listed under.",
+          "type": "string"
+        },
+        "set": {
+          "description": "Set and CardID identify the card with the game: the same key is used by\nthe sell and the buy list.",
+          "type": "string"
+        },
+        "stock": {
+          "description": "Stock is the number of copies the site shows (\"5 点\"), 0 when sold out.\nIt is omitted when the site shows only the plentiful mark.",
+          "type": "integer"
+        },
+        "stock_plentiful": {
+          "description": "StockPlentiful is true when the site shows its plentiful mark instead of\na count (a stock of 31 or more).",
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.CardDetail": {
+      "properties": {
+        "availability": {
+          "description": "Availability is schema.org availability from the page's own product data\n(InStock, OutOfStock); it is omitted when the page carries none.",
+          "type": "string"
+        },
+        "buy_limit": {
+          "description": "BuyLimit is the buy list's per-order limit (0 means none is set).",
+          "type": "integer"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "collector_number": {
+          "description": "CollectorNumber is the number printed on the card (114/078, 20AP-JP101).",
+          "type": "string"
+        },
+        "condition": {
+          "description": "Condition is normal or damaged.",
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_stock": {
+          "description": "InStock is the sell list's availability; it is omitted on the buy list.",
+          "type": "boolean"
+        },
+        "list": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "next_card": {
+          "$ref": "#/definitions/yuyutei.CardLink"
+        },
+        "on_sale": {
+          "description": "OnSale is true for the site's SALE items (sell list).",
+          "type": "boolean"
+        },
+        "order_limit": {
+          "description": "OrderLimit is the sell list's per-order maximum the cart form carries\n(cart_limit); it follows the stock.",
+          "type": "integer"
+        },
+        "previous_card": {
+          "$ref": "#/definitions/yuyutei.CardLink"
+        },
+        "previous_price_jpy": {
+          "description": "PreviousPriceJPY is the struck-through earlier price of a sale item\n(sell list) or of a buy price that moved (buy list).",
+          "type": "integer"
+        },
+        "price_change": {
+          "description": "PriceChange is up when the buy price was raised (the site's PRICE UP).",
+          "type": "string"
+        },
+        "price_jpy": {
+          "type": "integer"
+        },
+        "rarity": {
+          "description": "Rarity is the heading of the rarity section the card was listed under.",
+          "type": "string"
+        },
+        "reading": {
+          "description": "Reading is the kana reading the page prints under the name, when it has one.",
+          "type": "string"
+        },
+        "related": {
+          "description": "Related lists the page's recommendation carousels.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.RelatedGroup"
+          },
+          "type": "array"
+        },
+        "set": {
+          "description": "Set and CardID identify the card with the game: the same key is used by\nthe sell and the buy list.",
+          "type": "string"
+        },
+        "set_name": {
+          "description": "SetName is the set's own label from the page heading.",
+          "type": "string"
+        },
+        "set_url": {
+          "type": "string"
+        },
+        "spec": {
+          "description": "Spec is the page's spec table in page order.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.SpecEntry"
+          },
+          "type": "array"
+        },
+        "stock": {
+          "description": "Stock is the number of copies the site shows (\"5 点\"), 0 when sold out.\nIt is omitted when the site shows only the plentiful mark.",
+          "type": "integer"
+        },
+        "stock_plentiful": {
+          "description": "StockPlentiful is true when the site shows its plentiful mark instead of\na count (a stock of 31 or more).",
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.CardLink": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.CardResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.CardDetail"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.DamagedFilters": {
+      "properties": {
+        "price_filter": {
+          "description": "PriceFilter says min_price and max_price (yen) are honoured.",
+          "type": "boolean"
+        },
+        "sorts": {
+          "description": "Sorts are the accepted sort values: 1 price high to low, 2 price low to\nhigh, 3 newest arrival first (the site's 入荷が早い順), 4 oldest arrival\nfirst (入荷が遅い順). Inside each rarity section; the arrival time is not\non the page, so cards that arrived together tie.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.DetailLink": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.DetailSection": {
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.DetailLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.FilterField": {
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is number, text or choice.",
+          "type": "string"
+        },
+        "values": {
+          "description": "Values lists the accepted values of a choice field.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.FilterGroup": {
+      "properties": {
+        "field": {
+          "description": "Field is the form field name (colors[], costs[]).",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title is the heading the site shows for the group.",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.FilterOption": {
+      "properties": {
+        "label": {
+          "description": "Label is the text beside the value on the site's form.",
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.FiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.FiltersResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.FiltersResult": {
+      "properties": {
+        "attributes": {
+          "description": "Attributes are the multi-value attribute filters of the advanced form.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterGroup"
+          },
+          "type": "array"
+        },
+        "card_types": {
+          "description": "CardTypes are the values of the basic form's card type choice (the site's\nmain attribute: a type, a colour or a code), with the display label where\nit differs (fe sends 0 to 9, ws sends 緑色 for 緑).",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        },
+        "damaged": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/yuyutei.DamagedFilters"
+            }
+          ],
+          "description": "Damaged describes the damaged-condition controls (sell list only)."
+        },
+        "fields": {
+          "description": "Fields are the single-value inputs of the advanced form.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterField"
+          },
+          "type": "array"
+        },
+        "game": {
+          "type": "string"
+        },
+        "list": {
+          "type": "string"
+        },
+        "rarities": {
+          "description": "Rarities are the rarity values the search accepts; label is the site's\ndisplay text where it differs from the value (SR+ is sent as SRプラス).",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "word_types": {
+          "description": "WordTypes are the keyword scopes of the advanced form (name, text, ...).",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.Game": {
+      "properties": {
+        "code": {
+          "description": "Code is the game's path segment on the site (poc, ygo, opc, ...).",
+          "type": "string"
+        },
+        "lists": {
+          "description": "Lists are the price lists the site serves for the game: sell is the\nshop's selling price list, buy is the buy-back (kaitori) list.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name is the label on the site's own game navigation (Japanese).",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the game hub page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.GamesResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.GamesResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.GamesResult": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.Game"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.ItemLink": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.RelatedCard": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "label": {
+          "description": "Label is the image caption the site prints: collector number, rarity and\nname.",
+          "type": "string"
+        },
+        "list": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price_jpy": {
+          "type": "integer"
+        },
+        "set": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.RelatedGroup": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.RelatedCard"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedGenre": {
+      "properties": {
+        "code": {
+          "description": "Code is the path segment sealed takes as genre (boosterbox, deckpack, set,\nallsleeve, new_all, ...).",
+          "type": "string"
+        },
+        "group": {
+          "description": "Group is the navigation heading the entry sits under (パック販売,\nボックス販売, お買い得商品 for a game; 新商品, 予約商品, キャラクタースリーブ,\n... for supply). It is omitted for an entry that has no heading.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Label is the text of the site's own navigation entry.",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedGenresResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.SealedGenresResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedGenresResult": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "game": {
+          "description": "Game is the game code, or supply.",
+          "type": "string"
+        },
+        "genres": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.SealedGenre"
+          },
+          "type": "array"
+        },
+        "makers": {
+          "description": "Makers are the values of the supply search form's maker choice (supply\nonly); sealed-search takes them as maker.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name is the site's own heading for the page (the game's name, or the supply\nsection).",
+          "type": "string"
+        },
+        "search_genres": {
+          "description": "SearchGenres are the values of the supply search form's genre choice\n(supply only); sealed-search takes them as genre.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.FilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedItem": {
+      "properties": {
+        "game": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_stock": {
+          "type": "boolean"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "label": {
+          "description": "Label is the badge on the row: 予約受付中 (pre-order), 再入荷 (back in\nstock) or 新商品 (new). It is omitted when the row has none.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "on_sale": {
+          "type": "boolean"
+        },
+        "order_limit": {
+          "description": "OrderLimit is the cart form's per-order maximum (cart_limit); it follows\nthe stock.",
+          "type": "integer"
+        },
+        "previous_price_jpy": {
+          "description": "PreviousPriceJPY is the struck-through price of a row on sale.",
+          "type": "integer"
+        },
+        "price_jpy": {
+          "type": "integer"
+        },
+        "purchase_limit": {
+          "description": "PurchaseLimit is the cart form's purchase limit number (cart_limit_number),\npresent on limited items.",
+          "type": "integer"
+        },
+        "release_date": {
+          "description": "ReleaseDate is the date as YYYY-MM-DD when the text carries a full date.",
+          "type": "string"
+        },
+        "release_date_text": {
+          "description": "ReleaseDateText is the release line as printed (the date, optionally\nfollowed by 発売, 再販 or 当店販売開始), without the 発売日 heading.",
+          "type": "string"
+        },
+        "stock": {
+          "description": "Stock is the number of units the site shows, 0 when sold out; it is omitted\nwhen the site shows only the plentiful mark.",
+          "type": "integer"
+        },
+        "stock_plentiful": {
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        },
+        "ver": {
+          "description": "Ver is the product family segment of the item path (pack, cset, chara,\ndeckcase, ...); item takes it with ItemID.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedItemDetail": {
+      "properties": {
+        "availability": {
+          "description": "Availability is schema.org availability from the page's own product data\n(InStock, OutOfStock, PreOrder).",
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_stock": {
+          "type": "boolean"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "label": {
+          "description": "Label is the badge on the row: 予約受付中 (pre-order), 再入荷 (back in\nstock) or 新商品 (new). It is omitted when the row has none.",
+          "type": "string"
+        },
+        "maker": {
+          "description": "Maker is the メーカー row, Series the シリーズ名 row and PurchaseLimitText\nthe 購入制限 row (\"-\" when the product has no limit).",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "next_item": {
+          "$ref": "#/definitions/yuyutei.ItemLink"
+        },
+        "notice": {
+          "description": "Notice is the banner above the product (the pre-order notice).",
+          "type": "string"
+        },
+        "on_sale": {
+          "type": "boolean"
+        },
+        "order_limit": {
+          "description": "OrderLimit is the cart form's per-order maximum (cart_limit); it follows\nthe stock.",
+          "type": "integer"
+        },
+        "previous_item": {
+          "$ref": "#/definitions/yuyutei.ItemLink"
+        },
+        "previous_price_jpy": {
+          "description": "PreviousPriceJPY is the struck-through price of a row on sale.",
+          "type": "integer"
+        },
+        "price_jpy": {
+          "type": "integer"
+        },
+        "product_code": {
+          "description": "ProductCode is the code the page prints above the price (a JAN-style\nnumber such as 4573616-016230, or \"-\" when the product has none).",
+          "type": "string"
+        },
+        "purchase_limit": {
+          "description": "PurchaseLimit is the cart form's purchase limit number (cart_limit_number),\npresent on limited items.",
+          "type": "integer"
+        },
+        "purchase_limit_text": {
+          "type": "string"
+        },
+        "release_date": {
+          "description": "ReleaseDate is the date as YYYY-MM-DD when the text carries a full date.",
+          "type": "string"
+        },
+        "release_date_text": {
+          "description": "ReleaseDateText is the release line as printed (the date, optionally\nfollowed by 発売, 再販 or 当店販売開始), without the 発売日 heading.",
+          "type": "string"
+        },
+        "sections": {
+          "description": "Sections are the page's text blocks in page order.",
+          "items": {
+            "$ref": "#/definitions/yuyutei.DetailSection"
+          },
+          "type": "array"
+        },
+        "series": {
+          "type": "string"
+        },
+        "spec": {
+          "description": "Spec is every label and value row of the page's product table in page\norder (発売日, 購入制限, メーカー, シリーズ名).",
+          "items": {
+            "$ref": "#/definitions/yuyutei.SpecEntry"
+          },
+          "type": "array"
+        },
+        "stock": {
+          "description": "Stock is the number of units the site shows, 0 when sold out; it is omitted\nwhen the site shows only the plentiful mark.",
+          "type": "integer"
+        },
+        "stock_plentiful": {
+          "type": "boolean"
+        },
+        "terms": {
+          "description": "Terms are the rows of the table under the product (pre-order notes, the\npayment methods that can be used, points and discount coupons).",
+          "items": {
+            "$ref": "#/definitions/yuyutei.SpecEntry"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "ver": {
+          "description": "Ver is the product family segment of the item path (pack, cset, chara,\ndeckcase, ...); item takes it with ItemID.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedItemResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.SealedItemDetail"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedListResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.SealedListResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedListResult": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "game": {
+          "type": "string"
+        },
+        "genre": {
+          "description": "Genre is the genre the page was read for; it is empty for a supply search\nwith no genre.",
+          "type": "string"
+        },
+        "has_next": {
+          "description": "HasNext says the site links a next page.",
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.SealedItem"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "description": "NextPage is the next page number when HasNext is true.",
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page is the page number read (the site's pages hold up to 100 products).",
+          "type": "integer"
+        },
+        "query": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/yuyutei.SealedSearchQuery"
+            }
+          ],
+          "description": "Query echoes the supply search criteria."
+        },
+        "title": {
+          "description": "Title is the heading of the page (the site's label of the genre, or of the\nsearch).",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SealedSearchQuery": {
+      "properties": {
+        "genre": {
+          "type": "string"
+        },
+        "maker": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string"
+        },
+        "sale_only": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SearchQuery": {
+      "properties": {
+        "card_type": {
+          "type": "string"
+        },
+        "filters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "in_stock": {
+          "type": "boolean"
+        },
+        "max_price": {
+          "type": "integer"
+        },
+        "min_price": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "rarities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sale_only": {
+          "type": "boolean"
+        },
+        "sets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "type": "integer"
+        },
+        "word_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SearchResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.SearchResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SearchResult": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "game": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.Card"
+          },
+          "type": "array"
+        },
+        "list": {
+          "type": "string"
+        },
+        "query": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/yuyutei.SearchQuery"
+            }
+          ],
+          "description": "Query echoes the accepted criteria."
+        },
+        "truncated": {
+          "description": "Truncated is true when the result reached the 600 cards the site stops\nat; it has no pagination, so narrow the criteria to see the rest.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SetOption": {
+      "properties": {
+        "code": {
+          "description": "Code is the set code used in set, search and card paths (m07, sv08, op15).",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the site's own label, normally \"[CODE] name\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SetResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.SetResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SetResult": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "game": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.Card"
+          },
+          "type": "array"
+        },
+        "list": {
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the heading of the set page.",
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SetsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yuyutei.SetsResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SetsResult": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "game": {
+          "type": "string"
+        },
+        "list": {
+          "type": "string"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/yuyutei.SetOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yuyutei.SpecEntry": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/yuyutei/card": {
+      "get": {
+        "description": "Reads one card's own page: name and reading, rarity, collector number, set, yen price, previous price, stock or buy-back notice, availability, the previous and next card of the set, the image URL, the page's spec table (card type, HP, ability, attacks, rules text) and its recommendation carousels. Take set and card_id from a search or set item.",
+        "operationId": "yuyutei-card",
+        "parameters": [
+          {
+            "description": "Game code",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Set code, for example m07",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Numeric card id from a search or set item, for example 10114",
+            "in": "query",
+            "name": "card_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": "sell",
+            "description": "Price list",
+            "enum": [
+              "sell",
+              "buy"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string"
+          },
+          {
+            "default": "normal",
+            "description": "Card condition; damaged is sell list only",
+            "enum": [
+              "normal",
+              "damaged"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.CardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Yuyu-tei card",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/filters": {
+      "get": {
+        "description": "Reads the game's own search form and returns every value search accepts for it: rarities, card types, keyword scopes (word_type), the multi-value attribute groups and single-value fields that go in filter as field:value, and, on the sell list, the damaged-condition sorts and price filter. The values differ per game.",
+        "operationId": "yuyutei-filters",
+        "parameters": [
+          {
+            "description": "Game code",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": "sell",
+            "description": "Price list",
+            "enum": [
+              "sell",
+              "buy"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.FiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Yuyu-tei search filter value space of a game",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/games": {
+      "get": {
+        "description": "Returns the 25 trading card games Yuyu-tei sells singles for, with the code every other yuyutei route takes as game, the Japanese name and the shop's own page for each. Read from a pinned table checked against the site's navigation, so it makes no upstream request. Sealed products and supplies are read with sealed-genres, sealed, sealed-search and sealed-item.",
+        "operationId": "yuyutei-games",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.GamesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Yuyu-tei card games",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/sealed": {
+      "get": {
+        "description": "Reads one genre page of the shop's sealed products (booster boxes and packs, trial decks, sets, lots, entry tickets) for a card game, or of its supply section (sleeves, play mats, deck cases, storage). Every product row carries its name, badge, release date, yen price, previous price, stock, order limit, page and image URL. A page holds up to 100 products; has_next and next_page say whether the site links another page. A genre the game does not use returns an empty list, as the site does.",
+        "operationId": "yuyutei-sealed",
+        "parameters": [
+          {
+            "description": "Game code, or supply",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei",
+              "supply"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Genre code from sealed-genres: bag, boosterbox, boosterpack, choice, deck, deckbox, deckpack, extrabox, extrapack, set, ticket for a game; the supply codes for supply",
+            "enum": [
+              "bag",
+              "boosterbox",
+              "boosterpack",
+              "choice",
+              "deck",
+              "deckbox",
+              "deckpack",
+              "extrabox",
+              "extrapack",
+              "set",
+              "ticket",
+              "new_all",
+              "new_charasleeve",
+              "new_playmat",
+              "new_deckcase",
+              "new_cardbox",
+              "new_other",
+              "yoyaku_all",
+              "yoyaku_charasleeve",
+              "yoyaku_playmat",
+              "yoyaku_deckcase",
+              "yoyaku_cardbox",
+              "yoyaku_other",
+              "loader",
+              "brank",
+              "allsleeve",
+              "bushiall",
+              "broall",
+              "charasleeve",
+              "chara_ensky",
+              "chara_bandai",
+              "chara_takaratomy",
+              "charaother",
+              "sleeve",
+              "playmat",
+              "playmat_bushi",
+              "playmat_bro",
+              "playmat_other",
+              "deckcase_all",
+              "deckcase_bushi",
+              "deckcase_bro",
+              "deckcase_other",
+              "cardbox_all",
+              "cardbox_bushi",
+              "cardbox_bro",
+              "cardbox_other",
+              "limited_all",
+              "omk_all",
+              "select",
+              "other",
+              "new",
+              "yoyaku",
+              "charapro_all"
+            ],
+            "in": "query",
+            "name": "genre",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Page number, 1 and up",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.SealedListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the products of a Yuyu-tei sealed-product or supply genre",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/sealed-genres": {
+      "get": {
+        "description": "Reads the sealed-product navigation of a game's own top page (or of the supply section's) and returns every genre page it links, with the genre code that sealed takes as genre, the site's label, the navigation heading it sits under and its page. A game lists the subset of its eleven genres it uses; the supply section lists its new, pre-order, sleeve, play mat, deck case, storage and limited-edition pages. For supply it also returns the values of the supply search form's genre choice (search_genres) and maker choice (makers) that sealed-search takes.",
+        "operationId": "yuyutei-sealed-genres",
+        "parameters": [
+          {
+            "description": "Game code, or supply",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei",
+              "supply"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.SealedGenresResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Yuyu-tei sealed-product genres of a game or of supply",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/sealed-item": {
+      "get": {
+        "description": "Reads one product's own page: name, product code, yen price, previous price, stock, availability, release date, purchase limit, maker, series, the pre-order notice, the page's product table and text blocks (specification, description, remarks, related links), its purchase terms (pre-order notes, payment methods, points, coupons) and the image URL. Take game, ver and item_id from a sealed or sealed-search item. An unknown product returns not found.",
+        "operationId": "yuyutei-sealed-item",
+        "parameters": [
+          {
+            "description": "Game code, or supply",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei",
+              "supply"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Product family segment from a sealed item (pack, cset, chara, ...)",
+            "in": "query",
+            "name": "ver",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Numeric product id from a sealed item, for example 11267",
+            "in": "query",
+            "name": "item_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.SealedItemResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Yuyu-tei sealed-product or supply item",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/sealed-search": {
+      "get": {
+        "description": "Runs the supply section's own search (keyword, genre, maker, special-price only) and returns one page of products with the same fields as sealed. Take genre and maker values from sealed-genres for supply (search_genres and makers). At least one criterion is required.",
+        "operationId": "yuyutei-sealed-search",
+        "parameters": [
+          {
+            "description": "Keyword (Japanese text)",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "description": "Supply search genre from sealed-genres search_genres",
+            "enum": [
+              "loader",
+              "allsleeve",
+              "charapro_all",
+              "playmat",
+              "deckcase_all",
+              "cardbox_all",
+              "omk_all",
+              "select"
+            ],
+            "in": "query",
+            "name": "genre",
+            "type": "string"
+          },
+          {
+            "description": "Maker from sealed-genres makers",
+            "enum": [
+              "ブシロード",
+              "ブロッコリー",
+              "ムービック",
+              "エンスカイ",
+              "バンダイ",
+              "タカラトミー",
+              "遊々亭",
+              "その他"
+            ],
+            "in": "query",
+            "name": "maker",
+            "type": "string"
+          },
+          {
+            "description": "Only the items the site flags as special price (tokka_only)",
+            "in": "query",
+            "name": "sale_only",
+            "type": "boolean"
+          },
+          {
+            "default": 1,
+            "description": "Page number, 1 and up",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.SealedListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Yuyu-tei supply products",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/search": {
+      "get": {
+        "description": "Searches one game's selling (sell) or buy-back (buy) price list and returns each card's name, rarity, collector number, yen price, previous price, stock, set, page and image URL (image URL only, no image bytes). One call returns everything the site returns, at most 600 cards (truncated says so) with no paging, so narrow with set, rarity or filter. The site matches Japanese text only. Give at least one of q, set, rarity, card_type, filter, in_stock, sale_only or a price range. Rarity, card type, set and filter values are checked against the game's live form (see sets and filters). condition=damaged searches the sell list's damaged stock, with sort and a price range.",
+        "operationId": "yuyutei-search",
+        "parameters": [
+          {
+            "description": "Game code",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": "sell",
+            "description": "Price list",
+            "enum": [
+              "sell",
+              "buy"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string"
+          },
+          {
+            "description": "Japanese keyword, 1-100 characters",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Set code from sets; repeat for several sets (at most 30)",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "set",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Rarity from filters; repeat for several (at most 30)",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "rarity",
+            "type": "array"
+          },
+          {
+            "description": "Card type from filters (cannot be combined with several rarities, filter, word_type or damaged)",
+            "in": "query",
+            "name": "card_type",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Attribute filter field:value from filters, for example colors[]:赤 or atk_min:2000; repeat for several",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "filter",
+            "type": "array"
+          },
+          {
+            "description": "What q is matched against, from filters word_types (name, text, ...)",
+            "in": "query",
+            "name": "word_type",
+            "type": "string"
+          },
+          {
+            "description": "Only items in stock (sell list, normal condition)",
+            "in": "query",
+            "name": "in_stock",
+            "type": "boolean"
+          },
+          {
+            "description": "Only special-price items (sell list)",
+            "in": "query",
+            "name": "sale_only",
+            "type": "boolean"
+          },
+          {
+            "default": "normal",
+            "description": "Card condition; damaged is sell list only",
+            "enum": [
+              "normal",
+              "damaged"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string"
+          },
+          {
+            "description": "Damaged only: 1 price high to low, 2 price low to high, 3 newest arrival first, 4 oldest arrival first (inside each rarity section; the arrival time is not shown, so cards that arrived together keep the site order)",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "integer"
+          },
+          {
+            "description": "Damaged only: lowest price in yen",
+            "in": "query",
+            "maximum": 99999999,
+            "minimum": 0,
+            "name": "min_price",
+            "type": "integer"
+          },
+          {
+            "description": "Damaged only: highest price in yen",
+            "in": "query",
+            "maximum": 99999999,
+            "minimum": 0,
+            "name": "max_price",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.SearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Yuyu-tei card prices",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/set": {
+      "get": {
+        "description": "Returns every card the shop lists for one set in the selling or buy-back list, grouped by rarity on the site and flat here, with price, previous price, stock, page and image URL. A real set with nothing listed is an empty result; a set code the game does not have is not found.",
+        "operationId": "yuyutei-set",
+        "parameters": [
+          {
+            "description": "Game code",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Set code from sets, for example m07",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": "sell",
+            "description": "Price list",
+            "enum": [
+              "sell",
+              "buy"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.SetResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a whole Yuyu-tei set",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    },
+    "/yuyutei/sets": {
+      "get": {
+        "description": "Reads the game's own search form and returns every set it offers, newest first, with the set code that search and set take as set and the set's name. The sell and buy lists carry the same sets.",
+        "operationId": "yuyutei-sets",
+        "parameters": [
+          {
+            "description": "Game code",
+            "enum": [
+              "ws",
+              "wsr",
+              "chaos",
+              "vg",
+              "pm",
+              "re",
+              "hocg",
+              "zx",
+              "wx",
+              "lo",
+              "fe",
+              "sev",
+              "poc",
+              "ygo",
+              "yrd",
+              "dm",
+              "bs",
+              "ua",
+              "digi",
+              "opc",
+              "gcg",
+              "xs",
+              "n7",
+              "gab",
+              "ei"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": "sell",
+            "description": "Price list",
+            "enum": [
+              "sell",
+              "buy"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yuyutei.SetsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the sets of a Yuyu-tei game",
+        "tags": [
+          "yuyutei"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "yuyutei"
+    }
+  ]
+}
